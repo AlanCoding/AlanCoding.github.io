@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="l1-diamond-stabilizer-inline-title l1-diamond-stabilizer-inline-desc">
+  <title id="l1-diamond-stabilizer-inline-title">L1 diamond stabilizer</title>
+  <desc id="l1-diamond-stabilizer-inline-desc">Four vertex masses joined into a deformable diamond.</desc>
+  <g stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 L21 12 L12 21.2 L3 12 Z" fill="none" stroke="#087f82" stroke-width="1.7" /><path d="M3 12 H21 M12 3 V21" fill="none" stroke="#8ba7b4" stroke-width="0.9" /><circle cx="12" cy="3" r="2" fill="#203c50"/><circle cx="21" cy="12" r="2" fill="#203c50"/><circle cx="12" cy="21" r="2" fill="#203c50"/><circle cx="3" cy="12" r="2" fill="#203c50"/></g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" role="img" aria-labelledby="stealth-craft-in-space-large-title stealth-craft-in-space-large-desc">
+  <title id="stealth-craft-in-space-large-title">Stealth craft</title>
+  <desc id="stealth-craft-in-space-large-desc">A dark hull surrounding an open inverse-hourglass optical passage.</desc>
+  <g stroke-linecap="round" stroke-linejoin="round"><path d="M74 35 H105 L146 102 V138 L105 205 H74 Z M246 35 H215 L174 102 V138 L215 205 H246 Z" fill="#203c50" stroke="#203c50" stroke-width="2.6" /><path d="M105 35 L146 102 V138 L105 205 M215 35 L174 102 V138 L215 205" fill="none" stroke="#087f82" stroke-width="4" /><path d="M86 47 V193 M234 47 V193" fill="none" stroke="#8ba7b4" stroke-width="1.6" /><path d="M111 14 V45 L209 195 V225 M209 14 V45 L111 195 V225" fill="none" stroke="#c2663e" stroke-width="2.3" /><path d="M128 14 V73 L192 167 V225 M192 14 V73 L128 167 V225" fill="none" stroke="#c2663e" stroke-width="1.3" opacity=".65"/><path d="M107 218 L111 225 L115 218 M205 218 L209 225 L213 218" fill="none" stroke="#c2663e" stroke-width="2" /></g>
+</svg>

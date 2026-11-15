@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="self-gravity-walls-inline-title self-gravity-walls-inline-desc">
+  <title id="self-gravity-walls-inline-title">Self-gravity walls</title>
+  <desc id="self-gravity-walls-inline-desc">A hollow air volume enclosed by a thick spherical rock wall.</desc>
+  <g stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="7.3" ry="7.3" fill="none" stroke="#203c50" stroke-width="1.6" /><ellipse cx="12" cy="12" rx="5.5" ry="5.5" fill="none" stroke="#087f82" stroke-width="0.85" /><path d="M6.5 12 A5.5 2.1 0 0 1 17.5 12" fill="none" stroke="#8ba7b4" stroke-width="0.85" stroke-dasharray="1 1.3"/><path d="M6.5 12 A5.5 2.1 0 0 0 17.5 12" fill="none" stroke="#087f82" stroke-width="1" /><path d="M12 .8 V3.4 M10.8 2.2 L12 3.4 L13.2 2.2 M12 23.2 V20.6 M10.8 21.8 L12 20.6 L13.2 21.8 M.8 12 H3.4 M2.2 10.8 L3.4 12 L2.2 13.2 M23.2 12 H20.6 M21.8 10.8 L20.6 12 L21.8 13.2" fill="none" stroke="#087f82" stroke-width="1.15" /></g>
+</svg>

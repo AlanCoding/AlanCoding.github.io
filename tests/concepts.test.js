@@ -15,7 +15,8 @@ async function readSiteFile(relativePath) {
 test('home page lists the concept section and links to each breakout page', async () => {
   const html = await readSiteFile('index.html');
   assert.match(html, /Space Concepts/);
-  assert.match(html, /🧅🛞 Flow Dividers for Artificial Gravity in Air/);
+  assert.match(html, /concept-icons\/inline\/flow-dividers\.svg/);
+  assert.match(html, /Flow Dividers for Artificial Gravity in Air/);
   assert.match(html, /relevance and impact is the highest for the flow dividers/);
   assert.match(html, /\/concepts\/flow-dividers\//);
   assert.match(html, /\/concepts\/self-gravity-walls\//);
@@ -44,13 +45,10 @@ test('external concept pages include the requested outbound links', async () => 
   assert.match(flowHtml, /https:\/\/github\.com\/AlanCoding\/gravitational-balloon-mathematics/);
   assert.match(gravityHtml, /https:\/\/gravitationalballoon\.blogspot\.com\//);
   assert.match(gravityHtml, /https:\/\/github\.com\/AlanCoding\/gravitational-balloon-mathematics/);
-  assert.match(diamondHtml, /\/2025\/10\/08\/l1-diamond-nitrogen-factory\.html/);
+  assert.match(diamondHtml, /https:\/\/medium\.com\/@alanse\/l1-diamond-stabilizer-ecc02853108f/);
   assert.match(diamondHtml, /https:\/\/github\.com\/AlanCoding\/orbital-shape-sim/);
-  assert.match(diamondHtml, /more of a TODO/);
-  assert.match(scoopHtml, /\/2025\/10\/08\/l1-diamond-nitrogen-factory\.html/);
-  assert.match(scoopHtml, /more of a TODO/);
-  assert.match(stealthHtml, /https:\/\/alanse\.medium\.com\/the-inverted-hourglass-stealth-by-sunlight-pass-through-b649e6f85fc2/);
-  assert.match(stealthHtml, /https:\/\/medium\.com\/@alanse\/stealth-by-a-long-tube-d0bad90368b9/);
+  assert.doesNotMatch(scoopHtml, /<th scope="row">Reading<\/th>/);
+  assert.match(stealthHtml, /https:\/\/alanse\.medium\.com\/list\/stealth-in-space-1e83f49f059b/);
   assert.match(stealthHtml, /https:\/\/github\.com\/AlanCoding\/hourglass-stealth/);
   assert.match(radiatorHtml, /https:\/\/github\.com\/AlanCoding\/cold_civ/);
 });

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="atmospheric-scoop-divers-inline-title atmospheric-scoop-divers-inline-desc">
+  <title id="atmospheric-scoop-divers-inline-title">Atmospheric scoop divers</title>
+  <desc id="atmospheric-scoop-divers-inline-desc">An open collection mouth, broad transition with a colored boundary disk, and rear tank reaching the end of the skirt.</desc>
+  <g stroke-linecap="round" stroke-linejoin="round"><path d="M9 7.7 L13 7 V15 L9 14.3 Z M13 8 H22 V14 H13 Z M16 8 L22 5 V8 M16 14 L22 17 V14" fill="#dcefed" stroke="#203c50" stroke-width="1.4" /><ellipse cx="13" cy="11" rx="0.9" ry="3.5" fill="#91c7c5" stroke="#087f82" stroke-width="0.8" /><path d="M5 7 H9 V15 H5" fill="#dcefed" stroke="#203c50" stroke-width="1.4" /><ellipse cx="5" cy="11" rx="2.3" ry="4" fill="#dcefed" stroke="#087f82" stroke-width="1.6" /><path d="M2 21 Q12 16 22 20" fill="none" stroke="#087f82" stroke-width="1.3" /></g>
+</svg>

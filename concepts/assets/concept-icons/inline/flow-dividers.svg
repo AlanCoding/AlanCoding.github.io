@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="flow-dividers-inline-title flow-dividers-inline-desc">
+  <title id="flow-dividers-inline-title">Flow dividers</title>
+  <desc id="flow-dividers-inline-desc">Nested cylindrical shrouds with tapered end shoulders around a rotating gravity tube.</desc>
+  <g stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 L15 2 A7 9 0 0 1 15 20 L9 22" fill="none" stroke="#8ba7b4" stroke-width="1.4" /><path d="M15 2 L9 3 M20 7 L15 8 M21 15 L16 16" fill="none" stroke="#8ba7b4" stroke-width="1.2" /><ellipse cx="9" cy="12.5" rx="7" ry="9" fill="none" stroke="#203c50" stroke-width="1.6" /><ellipse cx="9" cy="12.5" rx="4.7" ry="6.3" fill="none" stroke="#087f82" stroke-width="1.4" /><ellipse cx="9" cy="12.5" rx="2.3" ry="3.5" fill="none" stroke="#203c50" stroke-width="1.4" /></g>
+</svg>
