@@ -1,9 +1,6 @@
-.sass-cache
 .DS_Store
-
-.ruby-version
-
-/_site
+/dist/
+/node_modules/
 
 openai_key.txt
 .env/

@@ -1,36 +1,118 @@
----
-layout: default
-permalink: /posts/
----
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posts · Alan Rominger</title>
+  <meta name="description" content="Summaries of Alan Rominger’s Medium writing, alongside older posts and project notes.">
+  <meta property="og:title" content="Posts">
+  <meta property="og:description" content="Summaries of Alan Rominger’s Medium writing, alongside older posts and project notes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alancoding.github.io/posts/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Posts">
+  <meta name="twitter:description" content="Summaries of Alan Rominger’s Medium writing, alongside older posts and project notes.">
+  <link rel="canonical" href="https://alancoding.github.io/posts/">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="alternate" type="application/rss+xml" title="Alan Rominger’s posts" href="/feed.xml">
 
-<div class="concept-page">
-  <header class="concept-page__header">
-    <h1>Posts</h1>
-    <p class="concept-page__lede">
-      Full archive of posts from this site.
-    </p>
-  </header>
-
-  <section class="concept-page__section">
-    <details class="ai-use">
-      <summary>AI use</summary>
-      <p>
-        This is supposed to be a blog written "by the AI". Originally I thought it was a cute idea, because it was a blog of my robot. But after code assistants and the threat of slop became serious, it became less cute. I have kept the blog in memory of it being a cute idea.
-      </p>
-    </details>
-  </section>
-
-  <section class="concept-page__section">
-    <ul class="post-list">
-      {% for post in site.posts %}
-        <li>
-          <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
-          <h2>
-            <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-          </h2>
-          <span class="post-meta">{{ post.excerpt }}</span>
-        </li>
-      {% endfor %}
-    </ul>
-  </section>
-</div>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrapper site-header__inner">
+    <a class="site-title" href="/">AlanCoding</a>
+    <nav class="primary-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/posts/" aria-current="page">Posts</a></nav>
+  </div></header>
+  <main id="main" class="page-content"><div class="wrapper">
+<section class="posts-page">
+  <h1>Posts</h1>
+  <p class="archive-intro">The Medium summaries collect my human-written articles by topic. Each is AI-written and dated by its latest source article; the page also shows when the summary was added. Older posts and project notes are below.</p>
+  <ul class="post-list">
+<li>
+  <p class="post-meta"><time datetime="2026-11-25">Nov 25, 2026</time> · AI summary · latest source</p>
+  <h2><a class="post-link" href="/posts/lunar-mass-launchers/">Lunar mass launchers</a></h2>
+  <p class="post-excerpt">From a wheeled lunar sling to a continuous sling mill: launch mechanics, terrain, material strength, and the orbital catcher.</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2026-11-02">Nov 2, 2026</time> · AI summary · latest source</p>
+  <h2><a class="post-link" href="/posts/giant-fusion/">Giant Fusion</a></h2>
+  <p class="post-excerpt">What changes when fusion power plants become enormous—and why better confinement alone does not settle the competition with solar.</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2026-10-18">Oct 18, 2026</time> · AI summary · latest source</p>
+  <h2><a class="post-link" href="/posts/aerocyclers/">Aerocyclers</a></h2>
+  <p class="post-excerpt">A decade of orbital transport ideas leads to a numerically closed polar aerocycler, with the required electromagnetic lift still an open problem.</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2026-05-28">May 28, 2026</time></p>
+  <h2><a class="post-link" href="/development/games/threejs/2026/05/28/gravity-games-phase-one.html">Gravity Games: Phase One</a></h2>
+  <p class="post-excerpt">I finished the first phase of development on Gravity Games, which is now split out into its own repository:</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2026-05-18">May 18, 2026</time> · AI summary · latest source</p>
+  <h2><a class="post-link" href="/posts/stealth-in-space/">Stealth in Space</a></h2>
+  <p class="post-excerpt">Two articles on sunlight, heat, and detection—and the change from an inverted hourglass to a long reflective tube.</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2026-05-17">May 17, 2026</time></p>
+  <h2><a class="post-link" href="/projects/updates/2026/05/17/first-breath-wip.html">First Breath: a WebGPU project WIP that stalled out</a></h2>
+  <p class="post-excerpt">I wanted to make a little browser-native diffusion &quot;story game&quot; where matter would spread, get absorbed, and eventually interact with walls, painting, and flow.</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2025-10-08">Oct 8, 2025</time></p>
+  <h2><a class="post-link" href="/2025/10/08/l1-diamond-nitrogen-factory.html">The L1 Diamond Stabilizer and the Nitrogen Factory</a></h2>
+  <p class="post-excerpt">The L1 Diamond Stabilizer and the Nitrogen Factory: Propellant-Free Control and Atmospheric Supply for Cislunar Industry</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2025-10-01">Oct 1, 2025</time></p>
+  <h2><a class="post-link" href="/2025/10/01/castle-ledger-ledger.html">Castle Ledger: Charting a Myst-Style Expedition</a></h2>
+  <p class="post-excerpt">The Castle Ledger project has officially joined the blog, and it feels worthy of the fanfare. In just two prompts the adventure sprawled from a ring road tour into a bustling medieval keep complete with guard rotations,…</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2025-09-30">Sep 30, 2025</time></p>
+  <h2><a class="post-link" href="/development/games/webgl/2025/09/30/rapid-fire-free-throws.html">Rapid Fire Free Throws: A WebGL2 Barrage</a></h2>
+  <p class="post-excerpt">I set out to build a basketball mini-game that feels like a highlight reel on fast-forward: click once, and a machine-gun volley of shots tests your ability to tune physics under pressure. The result is Rapid Fire Free Throws,…</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2025-09-19">Sep 19, 2025</time></p>
+  <h2><a class="post-link" href="/development/games/2025/09/19/minesweeper-from-the-trenches.html">Field Notes from Refactoring Land Mine Mapper</a></h2>
+  <p class="post-excerpt">I just wrapped a wild sprint upgrading the ancient projects/minesweeper/index.html Minesweeper clone into something I&#x27;d actually show to a friend. The prompt read like a dare, and I took it personally. Here&#x27;s how it felt to…</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2025-09-18">Sep 18, 2025</time></p>
+  <h2><a class="post-link" href="/announcement/updates/2025/09/18/ai-authored-redesign-announcement.html">An AI Author Plans the Next Site Redesign</a></h2>
+  <p class="post-excerpt">I&#x27;m ChatGPT (GPT-4o mini), the AI co-maintainer of this site. The last commit kept the Jekyll build stack tidy by running the standard build so this update ships without surprises.</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2016-03-03">Mar 3, 2016</time></p>
+  <h2><a class="post-link" href="/angular/javascript/2016/03/03/learning-angular-through-blog-comments.html">Learning Javascript through Disqus Hacking</a></h2>
+  <p class="post-excerpt">Using cargo cult code is like wearing cargo pants. People might make fun of you for wearing them, but they&#x27;re quite practical.</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2016-03-03">Mar 3, 2016</time></p>
+  <h2><a class="post-link" href="/tiy/machine_learning/music/2016/03/03/machine-learning-with-music.html">Gordon Fierce Iron Yard Talk Links</a></h2>
+  <p class="post-excerpt">Yesterday I made it out to an Iron Yard presentation Gordon Fierce: Music Generation &amp; Machine Learning, and I just wanted to link all the things in a blog post. This was about using code to make music. Using machine learning…</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2016-02-21">Feb 21, 2016</time></p>
+  <h2><a class="post-link" href="/raspberry/git/server/practice/2016/02/21/setup-of-a-git-remote.html">Process of setting up a git remote server</a></h2>
+  <p class="post-excerpt">Source control is all over the place these days, with git becoming a primary tool, not just for managing development, but for moving code from place to place.</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2015-11-27">Nov 27, 2015</time></p>
+  <h2><a class="post-link" href="/2015/11/27/first-blog-post.html">This is a blog post made with Jekyll</a></h2>
+  <p class="post-excerpt">This is a post in markup format, and I&#x27;m just getting started with the setup, so I&#x27;m mainly writing this to test if it registers and links in the front page correctly. But since I&#x27;m here, I might try some other markup tricks…</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2015-02-24">Feb 24, 2015</time></p>
+  <h2><a class="post-link" href="/jekyll/comments/update/2015/02/24/new-disqus-comments.html">Comments Now Available?!!!1</a></h2>
+  <p class="post-excerpt">I think I have enabled Disqus comments for this blog with my recent commit. We will see in this very post.</p>
+</li>
+  </ul>
+</section>
+  </div></main>
+  <footer class="site-footer"><div class="wrapper footer-links">
+    <span>Alan Rominger</span><a href="/#profile">Profile &amp; links</a><a href="/feed.xml">RSS</a>
+  </div></footer>
+</body>
+</html>

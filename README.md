@@ -1,54 +1,44 @@
-[Visit AlanCoding.github.io](https://alancoding.github.io)
-
 # AlanCoding.github.io
 
-This repository contains the source for [Alan Rominger](https://github.com/AlanCoding)'s GitHub Pages site. The site is generated with [Jekyll](https://jekyllrb.com/) and includes blog posts, reusable layouts/includes, and a reorganized `projects/` directory that preserves pre-Jekyll static demos alongside newer experiments.
+[Alan Rominger’s website](https://alancoding.github.io): writing, space concepts, simulations, and games.
 
-## Getting started
-
-1. Install [Ruby](https://www.ruby-lang.org/) (3.1 or newer is recommended to match GitHub Pages).
-2. Install [Bundler](https://bundler.io/) if it is not already available: `gem install bundler`.
-3. Install the site dependencies:
-   ```bash
-   bundle install
-   ```
+The public pages are complete HTML with ordinary CSS and JavaScript. There is no page-generation step, Ruby dependency, or comments service. Open the site through any static HTTP server.
 
 ## Local development
 
-Serve the site locally with Jekyll's development server:
+From the repository root:
 
-```bash
-bundle exec jekyll serve --livereload
+```sh
+python3 -m http.server 8000
 ```
 
-The site will be available at [http://localhost:4000](http://localhost:4000). Changes to source files will trigger automatic rebuilds while the server is running.
+Visit http://localhost:8000. Edit HTML and CSS directly, then refresh the browser. Node 22 is used for checks and deployment packaging; there are no npm dependencies to install.
 
-To create a production build without serving it, run:
-
-```bash
-bundle exec jekyll build
+```sh
+npm test
+npm run package-site
+npm run check-site
+python3 -m http.server 8000 --directory dist
 ```
 
-The generated site will be placed in the `_site/` directory.
+`package-site` copies an explicit set of public directories and web asset types into `dist/`. It does not render templates, Markdown, or stylesheets. Repository guides, plans, image prompts, Python helpers, the original top-level photo, and `_scratch/` are not published. The homepage profile photo is `assets/profile2.jpg`, resized to 210 × 200 pixels and displayed at 105 pixels wide for sharp high-density rendering. The original `profile2.jpg` is preserved.
 
-## Repository layout
+## Editing and adding posts
 
-- `_posts/` — Markdown posts that populate the blog index.
-- `_layouts/` and `_includes/` — Liquid templates used to render pages.
-- `_sass/` and `css/` — Stylesheets and Sass partials.
-- `about.md` — Example static page included in the navigation.
-- `projects/` — Archived static HTML, JavaScript, and assets from the original site alongside ongoing experiments.
+- New posts live at `posts/<slug>/index.html`. Copy the structure of an existing post and edit the complete HTML, including its title, description, canonical URL, and social metadata.
+- Add its entry to `posts/index.html`, the five most recent entries on `index.html`, and `feed.xml` in the same change.
+- Medium list summaries begin with a visible AI-writing disclosure and link to the original list and every source article. Use a neutral voice and preserve changes of position across the series.
+- Sort summaries by the latest source article’s publication date. Show both “Source articles through” and the actual “Summary added” date. RSS `pubDate` and `article:published_time` use the actual summary publication date.
+- Older posts remain at their original URLs, including their historical category directories. Historical prose and escaped code examples can mention retired tools; those examples are not executed.
+- Concept pages live in `concepts/`, and standalone experiments live in `projects/`.
+- `css/main.css` is the maintained stylesheet. Shared navigation and metadata are ordinary HTML in each page; update relevant pages together when changing them.
 
 ## Deployment
 
-GitHub Pages automatically builds and publishes the site whenever updates are pushed to the default branch. No additional deployment steps are required.
+In GitHub repository **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. This one-time setting is required before the new deployment workflow is used.
 
-## Updating dependencies
+`.github/workflows/pages.yml` runs the tests and public-file checks, uploads `dist/`, and deploys it to GitHub Pages after a push to `master` or a manual workflow dispatch. `.github/workflows/ci.yml` runs the same checks for pull requests. The `.nojekyll` marker also disables automatic template processing if the files are served from a branch.
 
-Dependencies are managed with Bundler. To update to the latest versions permitted by the `Gemfile`, run:
+When adding a new public top-level directory or asset type, update `scripts/package-site.mjs`. Keep project plans and authoring tools outside the deployment artifact. Review and commit the entire migration together before publishing.
 
-```bash
-bundle update
-```
-
-After updating, rebuild the site and verify that pages still render correctly before committing the changes.
+`requirements.txt` contains the optional OpenAI dependency for existing image-authoring helpers. It is not used to serve, check, or deploy the website.

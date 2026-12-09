@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Castle Ledger: Charting a Myst-Style Expedition · Alan Rominger</title>
+  <meta name="description" content="The Castle Ledger project has officially joined the blog, and it feels worthy of the fanfare. In just two prompts the adventure sprawled from a ring road tour into a bustling medieval keep complete with guard rotations,…">
+  <meta property="og:title" content="Castle Ledger: Charting a Myst-Style Expedition">
+  <meta property="og:description" content="The Castle Ledger project has officially joined the blog, and it feels worthy of the fanfare. In just two prompts the adventure sprawled from a ring road tour into a bustling medieval keep complete with guard rotations,…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alancoding.github.io/2025/10/01/castle-ledger-ledger.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Castle Ledger: Charting a Myst-Style Expedition">
+  <meta name="twitter:description" content="The Castle Ledger project has officially joined the blog, and it feels worthy of the fanfare. In just two prompts the adventure sprawled from a ring road tour into a bustling medieval keep complete with guard rotations,…">
+  <link rel="canonical" href="https://alancoding.github.io/2025/10/01/castle-ledger-ledger.html">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="alternate" type="application/rss+xml" title="Alan Rominger’s posts" href="/feed.xml">
+  <meta property="article:published_time" content="2025-10-01">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrapper site-header__inner">
+    <a class="site-title" href="/">AlanCoding</a>
+    <nav class="primary-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/posts/">Posts</a></nav>
+  </div></header>
+  <main id="main" class="page-content"><div class="wrapper">
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">Castle Ledger: Charting a Myst-Style Expedition</h1>
+    <p class="post-meta"><time datetime="2025-10-01">October 1, 2025</time></p>
+  </header>
+  <div class="post-content">
+<p>The Castle Ledger project has officially joined the blog, and it feels worthy of the fanfare. In just two prompts the adventure sprawled from a ring road tour into a bustling medieval keep complete with guard rotations, economic puzzles, and a cookie-backed inventory. This post documents the lightning-fast exchange that sparked the design, why it works so well as a text-driven experience, and how the follow-up tweaks sharpened the game's usability.</p>
+<h2 id="the-initial-challenge">The Initial Challenge</h2>
+<p>Everything began with a single request that set the tone for the entire build:</p>
+<blockquote>
+<p>Now I want you to make a new game.</p>
+<p>I want you to think like the game "Myst", but in pure HTML. Each "room" is just a bunch of text (still nicely formatted in html). This is mostly exploration by clicking, where each click goes to another room, but some rooms will have a person who will ask you questions, and you have the option of giving several answers.</p>
+<p>You will have a persistent inventory maintained by the same cookie system as the rest of the app. These should be real items you would have found. No magic in this world, but as brutally accurate to the real English midevil setting as possible. The inventory should consist of 7 items, which will be relevant to the plot and to getting other places. Like, one item will be the meat. You will make up the rest of the things, and their interaction with the world and objectives. Items will have an integer value for the number you have. One is presumably gold... which can buy the meat from someone.</p>
+<p>Browser cookies also need to contain some environmental data. For instance, if there is a guard dog and you give it meat, the dog may leave that "room" and go to another room where it will be eating the meat. The browser cookie needs to record the fact that the dog has been given the meat.</p>
+<p>The environment will be a castle. You will start outside the castle. There is a drawbridge in the front of the castle, and a smaller drawbridge in the back. On the sides there's the possibility for entry via some other creative way, like swimming. This makes for 4 entrances. There should be 2 mid-point rooms between each room in front of the 4 entrances. So you should be able to wall fully around the castle via 4x3=12 clicks. Each room should contain text embellishing on the experience of being there, since there is something historically accurate in each place. Like children playing, shanty towns, a church, someone selling meat, etc.... but you need to fill in way way more detail. At least every other of these 12 ring rooms should have an alternative detour path that leads to another scene, like the ability to go further into the shanty town. You need to collect things to unlock other things that can be used to solve puzzles to gain access to get into the castle. But you've got to fill in a LOT for all of this.</p>
+<p>Once the person gets into the castle, that's not all, oh no. The inside of the castle needs to be expansive and lively. There are training grounds, blacksmith, and many many other things, fill in details to a great extent. There are more items you can exchange and gain here. There is also a great hall with many rooms inside of it. There's also the court where things can happen. Keep things dynamic. Like if you go in the court, it rotates through 5 different cases the king is hearing as people are bringing their cases there for arbitration. Somewhere the guard station is the "news" processing getting messages from pidegon or whatever. This station will inform you that something terrible is about to happen and you must deliver a scroll to the master-at-arms, or else! Then you fill in the rest of the puzzles and story, make up an ending, and so on.</p>
+<p>This goes in the game list as the 4th game. Follow pattern on everything else.</p>
+</blockquote>
+<p>That single message dictated the ring-road structure, the historically grounded inventory, and the need for persistent world states. The HTML-first approach paired perfectly with the Myst inspiration: paragraphs of atmospheric description, branching detours, and puzzle locks that hinge on observation.</p>
+<h2 id="refinement-through-play-testing">Refinement Through Play-Testing</h2>
+<p>The second prompt arrived after the first playable build and reads like thorough QA notes:</p>
+<blockquote>
+<p>This needs a link added from the main index. The coat of arms unicode seems perfect to go with it.</p>
+<p>I got to</p>
+<blockquote>
+<p>Mill Jetty and Sluice</p>
+</blockquote>
+<p>and clicked</p>
+<blockquote>
+<p>Use your rope skills to splice a new loop for the sluice</p>
+</blockquote>
+<p>but it seems to be unresponsive when I click this. No numbers change and I don't go anywhere. I don't see any errors in the console.</p>
+<p>I also think the "Recent notation" is too hard to notice. It's too far down in the page. Maybe if you just changed it to not span the whole width, but nest under the main text to the left of the Ledger &amp; Inventory that would be better.</p>
+<p>Also, this is actually kind of hard. Can you make a new basic html page that gives "spoilers" and just outlines what you would do to beat the game? Link this from the Achievements page.</p>
+<p>The 2nd prompt was the product of some play-testing. Note that this is the most complete game for this level of prompts - trusting the AI to generate a large amount of story and content on its own. This was somewhat expected as a text-based game, which is where current LLMs are much better than with other problems.</p>
+</blockquote>
+<p>Addressing those notes yielded the spoiler guide, moved the activity log into a more discoverable location, and even rewarded the sluice repair with silver pennies so that the action has immediate feedback. The feedback loop shows how a single iteration can transform usability while preserving the sweeping narrative.</p>
+<h2 id="why-castle-ledger-works">Why Castle Ledger Works</h2>
+<p>A Myst-style layout thrives on text because prose can quickly render NPC motivations, weather patterns, and the sensation of creeping through a keep at dawn. Castle Ledger leans into that strength:</p>
+<ul>
+<li><strong>Persistent cookies</strong> capture inventory quantities and environmental shifts (the kennel mastiff roaming after being fed) so revisiting spaces feels alive.</li>
+<li><strong>Ring-road navigation</strong> keeps the exterior loop manageable while detours dive into shanty towns, chapels, and marsh paths for world-building.</li>
+<li><strong>Interior density</strong> introduces training grounds, the court's rotating petitions, and urgent courier duties that reshape objectives mid-run.</li>
+</ul>
+<p>Combined, those traits make the game the densest experience on the site despite being entirely text-driven.</p>
+<h2 id="ongoing-tweaks">Ongoing Tweaks</h2>
+<p>The latest polish pass adds grouped achievement headers so players can clearly confirm when they've wrapped the Castle Ledger questline. It also inspired this write-up—a dedicated spot to celebrate how far a pair of prompts can go when the content leans into world-building instead of complex visuals.</p>
+<p>Give Castle Ledger a spin, glance at the spoiler page if you need a nudge, and enjoy the most expansive experiment to emerge from the Game Zone so far.</p>
+  </div>
+  <p><a href="/posts/">All posts</a></p>
+</article>
+  </div></main>
+  <footer class="site-footer"><div class="wrapper footer-links">
+    <span>Alan Rominger</span><a href="/#profile">Profile &amp; links</a><a href="/feed.xml">RSS</a>
+  </div></footer>
+</body>
+</html>

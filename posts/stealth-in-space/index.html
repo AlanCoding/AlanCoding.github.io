@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stealth in Space · Alan Rominger</title>
+  <meta name="description" content="Two articles on sunlight, heat, and detection—and the change from an inverted hourglass to a long reflective tube.">
+  <meta property="og:title" content="Stealth in Space">
+  <meta property="og:description" content="Two articles on sunlight, heat, and detection—and the change from an inverted hourglass to a long reflective tube.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alancoding.github.io/posts/stealth-in-space/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Stealth in Space">
+  <meta name="twitter:description" content="Two articles on sunlight, heat, and detection—and the change from an inverted hourglass to a long reflective tube.">
+  <link rel="canonical" href="https://alancoding.github.io/posts/stealth-in-space/">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="alternate" type="application/rss+xml" title="Alan Rominger’s posts" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-09">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrapper site-header__inner">
+    <a class="site-title" href="/">AlanCoding</a>
+    <nav class="primary-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/posts/">Posts</a></nav>
+  </div></header>
+  <main id="main" class="page-content"><div class="wrapper">
+<article class="post medium-summary">
+  <header class="post-header">
+    <h1 class="post-title">Stealth in Space</h1>
+    <p class="ai-disclosure"><strong>AI-written summary.</strong> This post brings Alan Rominger’s human-written Medium articles on this topic together on his personal blog. Read the originals in the <a href="https://alanse.medium.com/list/stealth-in-space-1e83f49f059b">Medium list</a>.</p>
+    <p class="post-meta">Source articles through <time class="source-date" datetime="2026-05-18">May 18, 2026</time><br>Summary added <time class="published-date" datetime="2026-12-09">December 9, 2026</time></p>
+  </header>
+  <div class="post-content">
+<p>These two articles explore how a passive spacecraft might reduce its visibility over long periods in open space. The recurring problem is energy: sunlight heats the craft, and that heat eventually has to be stored or emitted. Optical geometry, surface absorption, and the duration of an operation are therefore tightly connected.</p>
+<p>Alan treats detection as a question of circumstances and degree. A craft with an active rocket engine is a very different target from one drifting quietly at a large distance. Reducing emissions could make detection harder without making a spacecraft universally invisible.</p>
+<h2 id="the-inverted-hourglass">The inverted hourglass</h2>
+<p><a href="https://alanse.medium.com/the-inverted-hourglass-stealth-by-sunlight-pass-through-b649e6f85fc2">The first article</a> compares cooling and sunlight-redirection approaches. Reflecting sunlight away reduces the heat entering a craft. It then explores a more elaborate possibility: concentrate sunlight through a narrow passage and let it spread out again behind the craft, with the payload occupying the surrounding shaded volume.</p>
+<p>That produces the inverted-hourglass geometry. The article compares lenses with mirrors, favors mirrors, and uses ray tracing to examine where the light goes. The Sun’s finite angular size complicates the clean diagrams: rays arrive at slightly different angles, so a design that works for parallel rays is not enough.</p>
+<p>The discussion also connects thermal endurance to operations. Passive waiting, limited transmissions, heat storage, and surface damage all affect the usefulness of a low-emission craft. These remain speculative designs whose performance depends heavily on material assumptions.</p>
+<h2 id="why-the-follow-up-favors-a-tube">Why the follow-up favors a tube</h2>
+<p><a href="https://alanse.medium.com/stealth-by-a-long-tube-d0bad90368b9">Stealth by a Long Tube</a> begins by changing the preferred design. Feedback draws attention to rays arriving just outside the previously modeled passage. Those rays encounter the exterior, which must also be considered in the energy balance.</p>
+<p>That leads Alan toward a simpler, much longer reflective shape. Under the absorption-versus-angle relation used in his model, shallow-angle illumination reduces absorbed energy. Length becomes useful because of how it changes the interaction with sunlight, rather than merely because it provides more room for equipment.</p>
+<p>The follow-up favors this long tube over the earlier mirror hourglass. It also distinguishes searching for an unknown target from examining one whose position is already known. A detection method that is effective in the second situation does not necessarily solve the first.</p>
+<p>The important outcome of the pair is the revision itself. The first article develops an optical design and calls it the winner; the second finds an omitted consideration and chooses another. Neither establishes demonstrated stealth performance. The resulting research direction is to test the full thermal and optical behavior, with the surface properties and observing conditions made explicit.</p>
+<h2 id="models-and-related-work">Models and related work</h2>
+<p>The <a href="/concepts/stealth-craft-in-space/">stealth concept page</a> collects illustrations and links. The <a href="https://github.com/AlanCoding/hourglass-stealth">hourglass-stealth repository</a> includes the ray tracing and later grazing-absorption analysis.</p>
+<section class="post-sources" aria-labelledby="sources"><h2 id="sources">Original articles</h2>
+<ul>
+<li><a href="https://alanse.medium.com/the-inverted-hourglass-stealth-by-sunlight-pass-through-b649e6f85fc2">The Inverted Hourglass: Stealth by Sunlight Pass-Through</a></li>
+<li><a href="https://alanse.medium.com/stealth-by-a-long-tube-d0bad90368b9">Stealth by a Long Tube</a></li>
+</ul></section>
+  </div>
+  <p><a href="/posts/">All posts</a></p>
+</article>
+  </div></main>
+  <footer class="site-footer"><div class="wrapper footer-links">
+    <span>Alan Rominger</span><a href="/#profile">Profile &amp; links</a><a href="/feed.xml">RSS</a>
+  </div></footer>
+</body>
+</html>

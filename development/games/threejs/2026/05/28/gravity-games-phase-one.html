@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gravity Games: Phase One · Alan Rominger</title>
+  <meta name="description" content="I finished the first phase of development on Gravity Games, which is now split out into its own repository:">
+  <meta property="og:title" content="Gravity Games: Phase One">
+  <meta property="og:description" content="I finished the first phase of development on Gravity Games, which is now split out into its own repository:">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alancoding.github.io/development/games/threejs/2026/05/28/gravity-games-phase-one.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Gravity Games: Phase One">
+  <meta name="twitter:description" content="I finished the first phase of development on Gravity Games, which is now split out into its own repository:">
+  <link rel="canonical" href="https://alancoding.github.io/development/games/threejs/2026/05/28/gravity-games-phase-one.html">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="alternate" type="application/rss+xml" title="Alan Rominger’s posts" href="/feed.xml">
+  <meta property="article:published_time" content="2026-05-28">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrapper site-header__inner">
+    <a class="site-title" href="/">AlanCoding</a>
+    <nav class="primary-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/posts/">Posts</a></nav>
+  </div></header>
+  <main id="main" class="page-content"><div class="wrapper">
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">Gravity Games: Phase One</h1>
+    <p class="post-meta"><time datetime="2026-05-28">May 28, 2026</time></p>
+  </header>
+  <div class="post-content">
+<p>I finished the first phase of development on <strong>Gravity Games</strong>, which is now split out into its own repository:</p>
+<ul>
+<li>Source: <a href="https://github.com/AlanCoding/gravity-games">github.com/AlanCoding/gravity-games</a></li>
+<li>Live site: <a href="https://alancoding.github.io/gravity-games/">alancoding.github.io/gravity-games/</a></li>
+</ul>
+<p>This moved out of the main <code>AlanCoding.github.io</code> repo because the main site is still a Jekyll-powered GitHub Pages site, while Gravity Games needs an npm build. Keeping the built game in a separate repo means the personal site can stay simple and static, and the game repo can use a modern browser-game toolchain without making this site’s build process more complicated.</p>
+<p>The first game in the repo is <strong>Track Planet</strong>, available at <a href="https://alancoding.github.io/gravity-games/#track-planet">Gravity Games: Track Planet</a>. It is a small spherical-world running prototype: a 400 meter circumference planet, track lanes wrapped around the globe, chase camera movement, radial gravity, jumping, velocity readouts, and some early event hooks for achievements.</p>
+<h2 id="tech-stack">Tech stack</h2>
+<p>The app is built with <strong>Vite</strong>, <strong>TypeScript</strong>, and <strong>Three.js</strong>. Vite handles the dev server and production bundle. TypeScript keeps the game code organized enough that the physics, input, scene construction, and game-specific code can keep growing without turning into one giant script. Three.js handles the rendering: the planet, track, player model, scenery, camera, lighting, and primitive geometry.</p>
+<p>I also added <strong>Rapier</strong>, through <code>@dimforge/rapier3d-compat</code>, but Track Planet is not using Rapier as a normal flat-world gravity engine. Rapier’s world gravity is disabled. The game applies its own radial <code>1/r^2</code> gravity toward the center of the planet, then uses Rapier for rigid bodies, collision events, fixed-step physics, debug rendering, and objects like the shot put and pole placeholder.</p>
+<p>That split is important. The game is about weird local gravity, not a normal floor with a down axis. So the physics architecture treats radial gravity as game logic, while Rapier provides the collision machinery where it helps.</p>
+<h2 id="repo-layout">Repo layout</h2>
+<p>The source is split into reusable engine code and game-specific code:</p>
+<ul>
+<li><code>src/engine/</code> has shared browser input, Rapier world setup, and planet placement helpers.</li>
+<li><code>src/games/track-planet/</code> has the Track Planet scene, constants, player model, track assets, world props, ramp geometry, entities, and gameplay loop.</li>
+<li><code>src/main.ts</code> wires the simple game index and hash routes.</li>
+</ul>
+<p>The public route uses a hash path: <code>/gravity-games/#track-planet</code>. That keeps GitHub Pages deployment simple because the server only needs to serve the one built app entry point.</p>
+<h2 id="deployment">Deployment</h2>
+<p>The repo deploys with <strong>GitHub Actions</strong> using GitHub Pages artifact deployment. On push to the deployment branch, the workflow checks out the repo, sets up Node, runs <code>npm ci</code>, runs <code>npm run build</code>, uploads the generated <code>dist</code> folder as a Pages artifact, and deploys it.</p>
+<p>That means <code>dist/</code> is not committed. GitHub Pages serves the build artifact, not the repo root. The Vite base path is configured in one place in <code>vite.config.ts</code>, defaulting to <code>/gravity-games/</code>, with <code>VITE_BASE_PATH</code> available if the repo name ever changes.</p>
+<h2 id="where-it-is-going">Where it is going</h2>
+<p>Track Planet is still an early prototype, but it has crossed the line from “can this render?” into “there is a real game architecture here.” The current controls already cover walking, strafing, aiming, jumping, throwing a shot put, and spawning a placeholder pole entity. The next phases can build on that instead of rewriting the base.</p>
+<p>For now, the useful milestone is separation of concerns: the Jekyll site remains the blog and index, while Gravity Games gets to be a proper npm-built browser game repo.</p>
+  </div>
+  <p><a href="/posts/">All posts</a></p>
+</article>
+  </div></main>
+  <footer class="site-footer"><div class="wrapper footer-links">
+    <span>Alan Rominger</span><a href="/#profile">Profile &amp; links</a><a href="/feed.xml">RSS</a>
+  </div></footer>
+</body>
+</html>

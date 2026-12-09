@@ -1,44 +1,36 @@
 # AGENTS.md
 
-This repository is a Jekyll-powered GitHub Pages site with a mix of blog posts and standalone static projects.
+This repository is a plain static GitHub Pages website. Public pages are complete HTML; styles are maintained directly in `css/main.css`. No generator, Ruby, templates, or comments service is required.
 
-## What this site is
+## Site structure
 
-- The homepage is [index.html](/home/arominge/repos/AlanCoding.github.io/index.html) and mixes hand-written intro copy with a Jekyll loop over `_posts/`.
-- Blog posts live in [`_posts/`](/home/arominge/repos/AlanCoding.github.io/_posts/) and are the right place for write-ups, announcements, abandoned-project notes, and idea essays.
-- Standalone interactive experiments live under [`projects/`](/home/arominge/repos/AlanCoding.github.io/projects/). These are usually self-contained pages or folders with their own assets/scripts.
-- The projects landing page is [`projects/index.html`](/home/arominge/repos/AlanCoding.github.io/projects/index.html). It currently behaves like a game/experiments hub rather than a generic sitemap.
+- `index.html` is the hand-curated homepage, with games, space concepts, and five recent posts.
+- The `#profile` introduction on `index.html` contains Alan’s photo, owner-written paragraph, and profile links. There is no separate About page. Preserve the owner’s wording when making unrelated changes.
+- `posts/index.html` is the archive. New posts go in `posts/<slug>/index.html`.
+- Older posts retain their original dated/category URLs. Do not move them without preserving those URLs.
+- `concepts/` holds space-concept pages. `projects/` holds standalone experiments and their assets.
+- Project planning starts at `projects/PLANS.md`, then the linked local plan where one exists.
 
-## Important Jekyll behavior
+## Content conventions
 
-- The top nav comes from [`_includes/header.html`](/home/arominge/repos/AlanCoding.github.io/_includes/header.html) and renders links for every item in `site.pages` that has a `title`.
-- Because of that, new top-level pages should only get front matter and a `title` when they are intentionally meant to appear in the header nav.
-- Internal notes, prompts, and implementation briefs should not be left in a user-facing location as normal site pages. Prefer repo docs like `AGENTS.md` or non-site/internal locations over content that can accidentally read like published site material.
+- Project updates and abandoned-project write-ups belong in posts, even when a demo still exists. “First Breath” is a WIP project that stalled out.
+- Preserve the existing voice and hand-curated homepage. Its space concepts are a list linking to breakout pages.
+- Medium list summaries are one post per list, written in a neutral voice. Disclose AI authorship immediately below the title, link the source list and all its articles, and preserve revisions of the author’s position.
+- Sort Medium summaries by the latest source article date. Display the source cutoff and actual summary-added date separately. Feed and publication metadata use the actual added date.
+- Adding a post means updating its page, the archive, homepage recent posts, and RSS together. These are edited static files, not generated views.
+- Navigation, metadata, and footers are ordinary HTML. Coordinate edits across relevant pages and retain canonical URLs and social previews.
+- Internal notes, prompts, and plans must not become public site pages.
 
-## Content conventions learned here
+## Validation and publication
 
-- If something is a project update or a "this never really went anywhere" write-up, frame it as a post first, even if there is still a playable/demo page under `projects/`.
-- Project pages can stay lightweight and functional; context and narrative belong in posts.
-- The homepage is expected to grow curated sections over time, not just a posts list.
+- Run `npm test`, `npm run package-site`, and `npm run check-site`.
+- Preview with `python3 -m http.server 8000 --directory dist` and inspect the affected layouts on desktop and mobile.
+- `scripts/package-site.mjs` copies only public files. Add new public roots/asset types there when necessary. Do not add a content generator to deployment.
+- GitHub Pages must use GitHub Actions as its publishing source. `pages.yml` publishes the validated static artifact.
+- Do not commit or push without the owner’s instruction.
 
-## Direction from the owner
+## Practical notes
 
-- "First Breath" should be framed as a blog post about a WIP project that never really got anywhere.
-- A future homepage section should cover top space ideas.
-- That space-ideas section should live directly on the homepage and start as a bullet-point list with breakout pages behind each item.
-
-## Safe ways to extend the site
-
-- For a new post: add a dated Markdown file in `_posts/` with `layout: post`.
-- For a new standalone experience: add a self-contained folder under `projects/` and then decide whether it also deserves a post.
-- For a new homepage section: edit [index.html](/home/arominge/repos/AlanCoding.github.io/index.html) directly and keep the existing voice and hand-curated feel.
-- For active project planning: start at [projects/PLANS.md](/home/arominge/repos/AlanCoding.github.io/projects/PLANS.md) and then follow the project-local `PLAN.md` link when one exists.
-
-## Validation
-
-- Run `bundle exec jekyll build` to confirm the site still builds.
-- Run `npm test` for the Node tests that cover parts of the projects area.
-
-## Practical Notes
-
-- When using the local OpenAI image-generation scripts in this repo, expect roughly 10-30 seconds per image in normal conditions, sometimes longer for batches. Plan work accordingly and prefer resumable generation that skips files already written.
+- Preserve unrelated untracked work, including `_scratch/`.
+- Existing image-authoring helpers use `requirements.txt`; those dependencies are unrelated to the website runtime or deployment.
+- Local image-generation scripts usually take 10–30 seconds per image. Prefer resumable generation that skips existing images.

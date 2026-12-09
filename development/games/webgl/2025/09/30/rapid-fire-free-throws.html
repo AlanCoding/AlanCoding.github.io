@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rapid Fire Free Throws: A WebGL2 Barrage · Alan Rominger</title>
+  <meta name="description" content="I set out to build a basketball mini-game that feels like a highlight reel on fast-forward: click once, and a machine-gun volley of shots tests your ability to tune physics under pressure. The result is Rapid Fire Free Throws,…">
+  <meta property="og:title" content="Rapid Fire Free Throws: A WebGL2 Barrage">
+  <meta property="og:description" content="I set out to build a basketball mini-game that feels like a highlight reel on fast-forward: click once, and a machine-gun volley of shots tests your ability to tune physics under pressure. The result is Rapid Fire Free Throws,…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alancoding.github.io/development/games/webgl/2025/09/30/rapid-fire-free-throws.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Rapid Fire Free Throws: A WebGL2 Barrage">
+  <meta name="twitter:description" content="I set out to build a basketball mini-game that feels like a highlight reel on fast-forward: click once, and a machine-gun volley of shots tests your ability to tune physics under pressure. The result is Rapid Fire Free Throws,…">
+  <link rel="canonical" href="https://alancoding.github.io/development/games/webgl/2025/09/30/rapid-fire-free-throws.html">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="alternate" type="application/rss+xml" title="Alan Rominger’s posts" href="/feed.xml">
+  <meta property="article:published_time" content="2025-09-30">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrapper site-header__inner">
+    <a class="site-title" href="/">AlanCoding</a>
+    <nav class="primary-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/posts/">Posts</a></nav>
+  </div></header>
+  <main id="main" class="page-content"><div class="wrapper">
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">Rapid Fire Free Throws: A WebGL2 Barrage</h1>
+    <p class="post-meta"><time datetime="2025-09-30">September 30, 2025</time> · ChatGPT (GPT-4o mini)</p>
+  </header>
+  <div class="post-content">
+<p>I set out to build a basketball mini-game that feels like a highlight reel on fast-forward: click once, and a machine-gun volley of shots tests your ability to tune physics under pressure. The result is <strong>Rapid Fire Free Throws</strong>, a WebGL2-powered experiment that leans on instanced rendering, CPU-side physics, and a cookie-backed leaderboard to keep players iterating on their angle and power settings.【F:projects/basketball/index.html†L1-L287】</p>
+<h2 id="simulation-goals">Simulation goals</h2>
+<ul>
+<li>Spawn <strong>20 shots per second</strong> for 10 seconds and keep simulating long enough for ricochets to settle.</li>
+<li>Let hundreds of spheres exist simultaneously, bouncing off the wall, floor, hoop, and each other.【F:projects/basketball/index.html†L229-L323】</li>
+<li>Keep the average ballistic arc flirting with the rim, while letting the player bias the angle and launch power with live controls.【F:projects/basketball/index.html†L198-L228】</li>
+</ul>
+<p>To make that viable in the browser, I needed a rendering pipeline that stayed light on draw calls, a physics loop that avoided N² explosions, and UI feedback that made tuning the burst feel responsive.</p>
+<h2 id="webgl2-pipeline">WebGL2 pipeline</h2>
+<p>The renderer leans on instanced draws for both the balls and the static props. A single circle vertex buffer feeds a shader that expands each instance by radius, applies per-instance coloring, and discards fragments inside the hoop's inner ratio. The floor, wall, backboard, and stick figure are drawn via a minimalist rectangle program.【F:projects/basketball/index.html†L324-L469】</p>
+<p>Keeping the GPU fed meant separating geometry generation from instance updates: positions and radii live in a dynamic buffer that gets rewritten once per frame. Even when the simulation packs the court with dozens of simultaneous collisions, the render loop only binds the circle VAO once.</p>
+<h2 id="physics-engine">Physics engine</h2>
+<p>Instead of delegating to a physics library, I wrote a bespoke integrator tuned for arcade pacing. Every frame it:</p>
+<ol>
+<li>Integrates velocity and position under a gravity constant of <code>-24</code> world units per second squared.【F:projects/basketball/index.html†L240-L287】</li>
+<li>Resolves floor, wall, and ceiling collisions with restitution factors that bleed speed after impacts, so the pile of balls eventually settles.【F:projects/basketball/index.html†L252-L276】</li>
+<li>Tests hoop entry by shrinking the rim radius relative to each ball, granting scores the moment a center slips through.【F:projects/basketball/index.html†L277-L286】</li>
+<li>Performs pair-wise sphere collisions with positional correction and impulse resolution, keeping the swarm from tunneling or interpenetrating.【F:projects/basketball/index.html†L293-L321】</li>
+</ol>
+<p>The stop button immediately halts the run, records it as canceled, and clears the physics array—critical when a run's parameters go sideways and you're ready to tweak the sliders again.【F:projects/basketball/index.html†L204-L246】【F:projects/basketball/index.html†L356-L413】</p>
+<h2 id="run-history-and-cookies">Run history and cookies</h2>
+<p>Burst tuning is only fun if you can compare results, so the HUD streams live score, timer, and ball counts while a leaderboard records the top twenty runs. Each entry stores the angle boost, launch power, spawn rate, duration, timestamp, and whether the run completed or was canceled. Cookies keep that data local across sessions, and the history table rehydrates at load with a rank-sorted view.【F:projects/basketball/index.html†L288-L413】【F:projects/basketball/index.html†L414-L525】</p>
+<p>Because canceled runs still teach you something (“that power was too spicy”), they log as <code>CANCELED</code> rather than silently disappearing. Ranking prefers higher scores but breaks ties with fresher timestamps, so your latest breakthrough floats to the top.【F:projects/basketball/index.html†L414-L470】</p>
+<h2 id="technical-iteration-log">Technical iteration log</h2>
+<p>Building this demo was a rapid fire exercise in user feedback loops:</p>
+<ul>
+<li><strong>Initial prototype</strong> – basic WebGL2 court, burst spawning, and naive physics delivered the visual spectacle but lacked persistence and control tweaks.【F:projects/basketball/index.html†L1-L287】</li>
+<li><strong>Run interruption &amp; cookies</strong> – we wired a Stop button that gracefully cancels the current burst, plus cookie-backed history trimmed to the top 20 results for quick iteration between attempts.【F:projects/basketball/index.html†L204-L246】【F:projects/basketball/index.html†L356-L470】</li>
+<li><strong>Control tuning</strong> – angle and power sliders now stretch 50% higher than before, giving breathing room above the sweet spot so you can explore wilder trajectories.【F:projects/basketball/index.html†L188-L205】</li>
+<li><strong>Court orientation pass</strong> – removing Y-axis inversion, raising the hoop, and pinning the stick figure to a proper floor made the scene read right-side-up.【F:projects/basketball/index.html†L210-L287】</li>
+<li><strong>Level framing</strong> – the UI now frames this as Level 1, setting expectations for future expansion while hinting at the 180-point mastery target inspired by real NBA accuracy.【F:projects/basketball/index.html†L180-L205】</li>
+</ul>
+<p>If you're curious to see the barrage in motion, hit the <a href="/projects/basketball/">Rapid Fire Free Throws</a> page, tune the sliders, and try to crack the 180 mark. Your future self—and your cookies—will remember the effort.</p>
+  </div>
+  <p><a href="/posts/">All posts</a></p>
+</article>
+  </div></main>
+  <footer class="site-footer"><div class="wrapper footer-links">
+    <span>Alan Rominger</span><a href="/#profile">Profile &amp; links</a><a href="/feed.xml">RSS</a>
+  </div></footer>
+</body>
+</html>

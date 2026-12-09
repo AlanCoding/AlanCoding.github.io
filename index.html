@@ -1,16 +1,48 @@
----
-layout: default
----
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alan Rominger</title>
+  <meta name="description" content="Alan Rominger’s writing, space concepts, simulations, and games.">
+  <meta property="og:title" content="Alan Rominger">
+  <meta property="og:description" content="Alan Rominger’s writing, space concepts, simulations, and games.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alancoding.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Alan Rominger">
+  <meta name="twitter:description" content="Alan Rominger’s writing, space concepts, simulations, and games.">
+  <link rel="canonical" href="https://alancoding.github.io/">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="alternate" type="application/rss+xml" title="Alan Rominger’s posts" href="/feed.xml">
 
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrapper site-header__inner">
+    <a class="site-title" href="/">AlanCoding</a>
+    <nav class="primary-nav" aria-label="Main navigation"><a href="/" aria-current="page">Home</a><a href="/posts/">Posts</a></nav>
+  </div></header>
+  <main id="main" class="page-content"><div class="wrapper">
 <div class="home">
-  <header class="home-intro">
-    <p class="home-lede">
-      See my <a href="{{ '/about/' | relative_url }}">about page</a>, here is my fun stuff.
-    </p>
+  <header class="home-intro" id="profile">
+  <h1>Alan Rominger</h1>
+  <div class="profile-intro">
+    <img class="profile-photo" src="/assets/profile2.jpg" alt="Alan Rominger" width="210" height="200">
+    <p>I work in enterprise software, mainly in Python. Major physics geek, studied nuclear, and my most notable hobby is analysis of medium-term future space development concepts. These tend to be my own original ideas; lacking for a more polished home, writings are on <a href="https://gravitationalballoon.blogspot.com/">Blogger</a> and <a href="https://alanse.medium.com/">Medium</a>. Non-fiction books are a staple of mine, so I'm into history topics, and I can be an armchair economist.</p>
+  </div>
+  <nav aria-label="Find me online"><ul class="profile-links">
+    <li><a href="https://alanse.medium.com/">Medium</a></li>
+    <li><a href="https://gravitationalballoon.blogspot.com/">Blogger</a></li>
+    <li><a href="https://github.com/AlanCoding">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/alan-rominger-40236518">LinkedIn</a></li>
+    <li><a href="https://physics.stackexchange.com/users/1255/alan-rominger">Physics Stack Exchange</a></li>
+    <li><a href="mailto:alan.rominger@gmail.com">Email</a></li>
+  </ul></nav>
   </header>
 
   <section class="home-section">
-    <h2 class="section-heading"><a class="section-heading__link" href="{{ '/projects/' | relative_url }}">Alan's Game Zone</a></h2>
+    <h2 class="section-heading"><a class="section-heading__link" href="/projects/">Alan's Game Zone</a></h2>
     <p class="section-description">
       I hand-wrote the Land Mine Mapper and word jumble originally.
       Then I started to use AI to supercharge my games here, ever since Codex got good.
@@ -19,46 +51,46 @@ layout: default
       <li>
         <img
           class="home-game-icon"
-          src="{{ '/projects/minesweeper/flag.png' | relative_url }}"
+          src="/projects/minesweeper/flag.png"
           alt="Land Mine Mapper flag icon"
           width="48"
           height="48"
         />
         <div class="home-game-meta">
-          <a href="{{ '/projects/minesweeper/' | relative_url }}">Land Mine Mapper</a>
+          <a href="/projects/minesweeper/">Land Mine Mapper</a>
           <p class="home-game-description">Classic mine-clearing puzzle with custom board sizes.</p>
         </div>
       </li>
       <li>
         <img
           class="home-game-icon"
-          src="{{ '/projects/word-jumble/assets/letters_small.png' | relative_url }}"
+          src="/projects/word-jumble/assets/letters_small.png"
           alt="Word jumble icon"
           width="48"
           height="48"
         />
         <div class="home-game-meta">
-          <a href="{{ '/projects/word-jumble/' | relative_url }}">Word Jumble</a>
+          <a href="/projects/word-jumble/">Word Jumble</a>
           <p class="home-game-description">Unscramble letters instantly using the built-in dictionary.</p>
         </div>
       </li>
       <li>
         <img
           class="home-game-icon"
-          src="{{ '/projects/basketball/assets/player.png' | relative_url }}"
+          src="/projects/basketball/assets/player.png"
           alt="Basketball shooter icon"
           width="48"
           height="48"
         />
         <div class="home-game-meta">
-          <a href="{{ '/projects/basketball/' | relative_url }}">Rapid Fire Free Throws</a>
+          <a href="/projects/basketball/">Rapid Fire Free Throws</a>
           <p class="home-game-description">Launch nonstop free throws in a frantic showdown.</p>
         </div>
       </li>
       <li>
         <span class="home-game-icon home-game-icon--crest" aria-hidden="true">🛡️</span>
         <div class="home-game-meta">
-          <a href="{{ '/projects/castle-ledger/' | relative_url }}">Castle Ledger Chronicle</a>
+          <a href="/projects/castle-ledger/">Castle Ledger Chronicle</a>
           <p class="home-game-description">
             Trace the keep’s walls, barter for supplies, and keep the clerk’s ledger up to date. <strong>new DLC!</strong>
           </p>
@@ -75,39 +107,58 @@ layout: default
   </section>
 
   <section class="home-section">
-    <h2 class="section-heading"><a class="section-heading__link" href="{{ '/concepts/' | relative_url }}">Space Concepts</a></h2>
+    <h2 class="section-heading"><a class="section-heading__link" href="/concepts/">Space Concepts</a></h2>
     <p class="section-description">
       These are space development concepts, in other words, things that could be built in the future. They are original in that I thought of them, but people often have the same ideas independently of each other. Out of these, the relevance and impact is the highest for the flow dividers, and it's not close.
     </p>
     <ul class="concept-list concept-list--compact">
-      <li><a href="{{ '/concepts/flow-dividers/' | relative_url }}"><img class="concept-inline-icon" src="{{ '/concepts/assets/concept-icons/inline/flow-dividers.svg' | relative_url }}" alt="" width="24" height="24" /> Flow Dividers for Artificial Gravity in Air</a></li>
-      <li><a href="{{ '/concepts/self-gravity-walls/' | relative_url }}"><img class="concept-inline-icon" src="{{ '/concepts/assets/concept-icons/inline/self-gravity-walls.svg' | relative_url }}" alt="" width="24" height="24" /> Passive Pressurization via Self-Gravity of Walls</a></li>
-      <li><a href="{{ '/concepts/l1-diamond-stabilizer/' | relative_url }}"><img class="concept-inline-icon" src="{{ '/concepts/assets/concept-icons/inline/l1-diamond-stabilizer.svg' | relative_url }}" alt="" width="24" height="24" /> L1 Diamond Stabilizer</a></li>
-      <li><a href="{{ '/concepts/atmospheric-scoop-divers/' | relative_url }}"><img class="concept-inline-icon" src="{{ '/concepts/assets/concept-icons/inline/atmospheric-scoop-divers.svg' | relative_url }}" alt="" width="24" height="24" /> Atmospheric Scoop Divers</a></li>
-      <li><a href="{{ '/concepts/stealth-craft-in-space/' | relative_url }}"><img class="concept-inline-icon" src="{{ '/concepts/assets/concept-icons/inline/stealth-craft-in-space.svg' | relative_url }}" alt="" width="24" height="24" /> Stealth Craft in Space</a></li>
-      <li><a href="{{ '/concepts/petawatt-radiators/' | relative_url }}"><img class="concept-inline-icon" src="{{ '/concepts/assets/concept-icons/inline/petawatt-radiators.svg' | relative_url }}" alt="" width="24" height="24" /> Petawatt Radiators and Beyond</a></li>
+      <li><a href="/concepts/flow-dividers/"><img class="concept-inline-icon" src="/concepts/assets/concept-icons/inline/flow-dividers.svg" alt="" width="24" height="24" /> Flow Dividers for Artificial Gravity in Air</a></li>
+      <li><a href="/concepts/self-gravity-walls/"><img class="concept-inline-icon" src="/concepts/assets/concept-icons/inline/self-gravity-walls.svg" alt="" width="24" height="24" /> Passive Pressurization via Self-Gravity of Walls</a></li>
+      <li><a href="/concepts/l1-diamond-stabilizer/"><img class="concept-inline-icon" src="/concepts/assets/concept-icons/inline/l1-diamond-stabilizer.svg" alt="" width="24" height="24" /> L1 Diamond Stabilizer</a></li>
+      <li><a href="/concepts/atmospheric-scoop-divers/"><img class="concept-inline-icon" src="/concepts/assets/concept-icons/inline/atmospheric-scoop-divers.svg" alt="" width="24" height="24" /> Atmospheric Scoop Divers</a></li>
+      <li><a href="/concepts/stealth-craft-in-space/"><img class="concept-inline-icon" src="/concepts/assets/concept-icons/inline/stealth-craft-in-space.svg" alt="" width="24" height="24" /> Stealth Craft in Space</a></li>
+      <li><a href="/concepts/petawatt-radiators/"><img class="concept-inline-icon" src="/concepts/assets/concept-icons/inline/petawatt-radiators.svg" alt="" width="24" height="24" /> Petawatt Radiators and Beyond</a></li>
     </ul>
   </section>
 
   <hr class="home-divider" />
 
   <section class="blog-section">
-    <h2 class="section-heading"><a class="section-heading__link" href="{{ '/posts/' | relative_url }}">Posts</a></h2>
+    <h2 class="section-heading"><a class="section-heading__link" href="/posts/">Posts</a></h2>
     <ul class="post-list">
-      {% for post in site.posts limit: 5 %}
-        <li>
-          <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
-
-          <h3>
-            <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-          </h3>
-
-          <span class="post-meta">{{ post.excerpt }}</span>
-
-        </li>
-      {% endfor %}
+      <li>
+  <p class="post-meta"><time datetime="2026-11-25">Nov 25, 2026</time> · AI summary · latest source</p>
+  <h3><a class="post-link" href="/posts/lunar-mass-launchers/">Lunar mass launchers</a></h3>
+  <p class="post-excerpt">From a wheeled lunar sling to a continuous sling mill: launch mechanics, terrain, material strength, and the orbital catcher.</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2026-11-02">Nov 2, 2026</time> · AI summary · latest source</p>
+  <h3><a class="post-link" href="/posts/giant-fusion/">Giant Fusion</a></h3>
+  <p class="post-excerpt">What changes when fusion power plants become enormous—and why better confinement alone does not settle the competition with solar.</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2026-10-18">Oct 18, 2026</time> · AI summary · latest source</p>
+  <h3><a class="post-link" href="/posts/aerocyclers/">Aerocyclers</a></h3>
+  <p class="post-excerpt">A decade of orbital transport ideas leads to a numerically closed polar aerocycler, with the required electromagnetic lift still an open problem.</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2026-05-28">May 28, 2026</time></p>
+  <h3><a class="post-link" href="/development/games/threejs/2026/05/28/gravity-games-phase-one.html">Gravity Games: Phase One</a></h3>
+  <p class="post-excerpt">I finished the first phase of development on Gravity Games, which is now split out into its own repository:</p>
+</li>
+<li>
+  <p class="post-meta"><time datetime="2026-05-18">May 18, 2026</time> · AI summary · latest source</p>
+  <h3><a class="post-link" href="/posts/stealth-in-space/">Stealth in Space</a></h3>
+  <p class="post-excerpt">Two articles on sunlight, heat, and detection—and the change from an inverted hourglass to a long reflective tube.</p>
+</li>
     </ul>
 
-    <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | prepend: site.baseurl }}">via RSS</a></p>
+    <p class="rss-subscribe">subscribe <a href="/feed.xml">via RSS</a></p>
   </section>
 </div>
+  </div></main>
+  <footer class="site-footer"><div class="wrapper footer-links">
+    <span>Alan Rominger</span><a href="/#profile">Profile &amp; links</a><a href="/feed.xml">RSS</a>
+  </div></footer>
+</body>
+</html>

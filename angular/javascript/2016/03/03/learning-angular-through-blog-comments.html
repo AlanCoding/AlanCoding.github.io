@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning Javascript through Disqus Hacking · Alan Rominger</title>
+  <meta name="description" content="Using cargo cult code is like wearing cargo pants. People might make fun of you for wearing them, but they&#x27;re quite practical.">
+  <meta property="og:title" content="Learning Javascript through Disqus Hacking">
+  <meta property="og:description" content="Using cargo cult code is like wearing cargo pants. People might make fun of you for wearing them, but they&#x27;re quite practical.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alancoding.github.io/angular/javascript/2016/03/03/learning-angular-through-blog-comments.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Learning Javascript through Disqus Hacking">
+  <meta name="twitter:description" content="Using cargo cult code is like wearing cargo pants. People might make fun of you for wearing them, but they&#x27;re quite practical.">
+  <link rel="canonical" href="https://alancoding.github.io/angular/javascript/2016/03/03/learning-angular-through-blog-comments.html">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="alternate" type="application/rss+xml" title="Alan Rominger’s posts" href="/feed.xml">
+  <meta property="article:published_time" content="2016-03-03">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrapper site-header__inner">
+    <a class="site-title" href="/">AlanCoding</a>
+    <nav class="primary-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/posts/">Posts</a></nav>
+  </div></header>
+  <main id="main" class="page-content"><div class="wrapper">
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">Learning Javascript through Disqus Hacking</h1>
+    <p class="post-meta"><time datetime="2016-03-03">March 3, 2016</time></p>
+  </header>
+  <div class="post-content">
+<p>Using cargo cult code is like wearing cargo pants. People might
+make fun of you for wearing them, but they're quite practical.</p>
+<p>When I first tried to add comments to this blog, it seemed that I had
+picked the wrong cult to join. Granted, I might not have been very
+good at debugging javascript at that time. But with great frustration,
+I pushed commit after commit and did not see anything appear. I will
+try to go into an autopsy of that code, but first...</p>
+<h2 id="what-did-work">What Did Work</h2>
+<p>I stole Leigh Johnson's <a href="https://github.com/leigh-johnson/leigh-johnson.github.io/blob/source/_includes/post-footer.html">code from here</a>, which was originally stolen
+from yet another source. At least I can kind of explain this code now.</p>
+<pre><code class="language-javascript">(function() {
+    var d = document.createElement('script');
+    d.type = 'text/javascript';
+    d.async = true;
+    d.src = '//alancoding.disqus.com/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(d);
+})();
+</code></pre>
+<p>NOTE: please tell me everything I have horribly wrong here in comments,
+because I probably am wrong.</p>
+<p>Going from the outer layer first, this is a function definition. However,
+the syntax with the brackets at the end executes it. So this </p>
+<p>Within this function, you start off with the document. Then you create
+a <code>script</code> element, which establishes its own scope. Inside of this
+namespace, a few more variables are attached, particularly type, async,
+and src.</p>
+<p>Next, inside of the OR condition within brackets, I <em>think</em> that
+we are attempting to grab the document head. If that doesn't work (resolves
+to false as well), then we try to grab the document body. Presumably either
+will work, but this is trying to get compatibility with different DOM
+structures.</p>
+<p>After we have that element, the script element is appended to it.</p>
+<p>Beyond that, it's hard to say what happens. It executes the Disqus code.
+I'm guessing that it injects HTML (and other stuff) into whatever place
+the bounding \&lt;script&gt; tags defined. It probably does a lot of relatively
+sophisticated stuff.</p>
+<h2 id="what-i-got-wrong">What I Got Wrong</h2>
+<p>Using the function disqus_config() constituted a fairly major red herring.
+Really, that was defined in the imported script from Disqus proper.
+But then things got complicated. What version of this method was really
+working in what context?</p>
+<p>The door was left open for multiple different kinds of errors. Could
+it have been that <code>d.head</code> just didn't work and threw some blocking errors?
+Maybe the Date() method did. Even assuming no errors were produced inside
+of the function, things didn't get connected correctly somehow.</p>
+<h2 id="other-js-angular-stuff">Other JS / Angular stuff</h2>
+<p>Today I was trying to dust off the CodeCademy course on AngularJS.
+There was one thing that frustrated to extensively. I couldn't copy the files
+and test them by just running my browser. It turned out that I was just
+missing the invocation of the <code>app.js</code> code which defined the module, as
+well as the controller. These needed to be called directly in the <code>index.html</code>,
+which is obviously the page that a visitor lands on.</p>
+<p>So I understood the concepts, but not the logic behind linking them all.</p>
+<p>I guess that's kind of part of the problem with online learning in the first
+place. Giving students rails to drive on keeps them from going off the
+rails and learning more on their own. In this case, giving a very well-designed
+directory structure wasn't bad per-se. For me, the problem was the
+directory structure was combined with a host of other irrelevant distractions
+in the code. If you don't start off with just what's important, you never
+know what's necessary to do a new project.</p>
+  </div>
+  <p><a href="/posts/">All posts</a></p>
+</article>
+  </div></main>
+  <footer class="site-footer"><div class="wrapper footer-links">
+    <span>Alan Rominger</span><a href="/#profile">Profile &amp; links</a><a href="/feed.xml">RSS</a>
+  </div></footer>
+</body>
+</html>

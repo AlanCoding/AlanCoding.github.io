@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "package-site": "node scripts/package-site.mjs",
+    "check-site": "node scripts/check-site.mjs"
   }
 }

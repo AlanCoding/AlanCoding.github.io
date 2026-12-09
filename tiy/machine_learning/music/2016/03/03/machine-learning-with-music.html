@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gordon Fierce Iron Yard Talk Links · Alan Rominger</title>
+  <meta name="description" content="Yesterday I made it out to an Iron Yard presentation Gordon Fierce: Music Generation &amp; Machine Learning, and I just wanted to link all the things in a blog post. This was about using code to make music. Using machine learning…">
+  <meta property="og:title" content="Gordon Fierce Iron Yard Talk Links">
+  <meta property="og:description" content="Yesterday I made it out to an Iron Yard presentation Gordon Fierce: Music Generation &amp; Machine Learning, and I just wanted to link all the things in a blog post. This was about using code to make music. Using machine learning…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alancoding.github.io/tiy/machine_learning/music/2016/03/03/machine-learning-with-music.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Gordon Fierce Iron Yard Talk Links">
+  <meta name="twitter:description" content="Yesterday I made it out to an Iron Yard presentation Gordon Fierce: Music Generation &amp; Machine Learning, and I just wanted to link all the things in a blog post. This was about using code to make music. Using machine learning…">
+  <link rel="canonical" href="https://alancoding.github.io/tiy/machine_learning/music/2016/03/03/machine-learning-with-music.html">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="alternate" type="application/rss+xml" title="Alan Rominger’s posts" href="/feed.xml">
+  <meta property="article:published_time" content="2016-03-03">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrapper site-header__inner">
+    <a class="site-title" href="/">AlanCoding</a>
+    <nav class="primary-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/posts/">Posts</a></nav>
+  </div></header>
+  <main id="main" class="page-content"><div class="wrapper">
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">Gordon Fierce Iron Yard Talk Links</h1>
+    <p class="post-meta"><time datetime="2016-03-03">March 3, 2016</time></p>
+  </header>
+  <div class="post-content">
+<p>Yesterday I made it out to an Iron Yard presentation
+<a href="http://www.meetup.com/The-Iron-Yard-Alumni-Presentation-Interactive/events/229085698/">Gordon Fierce: Music Generation &amp; Machine Learning</a>, and I just
+wanted to link all the things in a blog post. This was about using code
+to make music. Using machine learning to make music is a challenge.</p>
+<p>Within the first few minutes of arriving, I discovered that writing
+\a to the console on a mac will make an error sound. I already put together
+a pranking dream with this. We can make error sounds at random sounds, and
+if we upload it to PyPI, we can make the instructions super quick to execute,
+and then run the program in the background, only beeping randomly at long
+average intervals. That would be infuriating, and hilarious.</p>
+<pre><code class="language-python">import random
+import time
+from math import exp
+
+for i in range(100):
+  r = random.randint(0, 100)
+  time.sleep(100./r)
+  print('\a')
+</code></pre>
+<p>On to the content of the presentation.</p>
+<h2 id="music-software">Music Software</h2>
+<p>This wasn't really formally a part of the presentation, but I did notice
+Gordon was using these free tools to make jams on the Mac:</p>
+<ul>
+<li><a href="http://www.reaper.fm/download.php">reaper</a></li>
+<li><a href="http://sonic-pi.net/">sonic-pi</a></li>
+</ul>
+<p>It looks like you can do quite a lot with this stuff. Somewhere in the
+capabilities is the ability to use <a href="https://en.wikipedia.org/wiki/MIDI">MIDI</a>. I had heard that term
+somewhere before, but I didn't know what the heck it was. Turns out, it's
+basically like instructions for how to play an instrument that a computer
+can follow.</p>
+<h3 id="machines-making-music">Machines Making Music</h3>
+<p>That's a pretty cool concept. Even cooler is the obvious fact that machine
+learning will work a lot faster and a lot better if we work on the smaller
+sample set of actions to take on an instrument, as opposed to just throwing
+in a full sound waveform and hoping that using more computational power
+will turn it into some comprehensible patterns.</p>
+<p>Some people have apparently gone way further than this. They've used
+sheet music to make the problem even more tractable for machines,
+with generic cords or notes to learn on and reproduce. This was done
+for traditional Scottish music I think. I didn't get the link for that.</p>
+<h2 id="machine-learning">Machine Learning</h2>
+<p><a href="https://www.tensorflow.org/">Tensor flow</a> is something that Google is doing and has open-sourced,
+which came up. We went over a pretty awesome
+<a href="http://karpathy.github.io/2015/05/21/rnn-effectiveness/">blog post about neural networks</a> that has some amazingly
+creepy examples of what computers have produced by Recurrent Neural Nets,
+which are very powerful. That <a href="http://karpathy.github.io/">blog</a> is a pretty nice read in
+general (although I haven't exactly gotten around to it).</p>
+<h2 id="light-simulator">Light Simulator</h2>
+<p><a href="https://benedikt-bitterli.me/tantalum/tantalum.html">This javascript light simulator</a> is extremely fun. I don't
+remember what it had to do with the other topics. It's just cool.</p>
+  </div>
+  <p><a href="/posts/">All posts</a></p>
+</article>
+  </div></main>
+  <footer class="site-footer"><div class="wrapper footer-links">
+    <span>Alan Rominger</span><a href="/#profile">Profile &amp; links</a><a href="/feed.xml">RSS</a>
+  </div></footer>
+</body>
+</html>
