@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" role="img" aria-labelledby="landfill-title landfill-desc">
+<title id="landfill-title">Orbital landfill</title><desc id="landfill-desc">A mesh repository holding retired spacecraft on an orbit around Earth, with a small collection tug approaching.</desc>
+<g stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="151" cy="131" rx="127" ry="57" transform="rotate(-25 151 131)" fill="none" stroke="#8ba7b4" stroke-width="2" stroke-dasharray="4 6"/>
+<circle cx="101" cy="153" r="48" fill="#dcefed" stroke="#203c50" stroke-width="2.7"/>
+<ellipse cx="101" cy="153" rx="24" ry="48" fill="none" stroke="#8ba7b4" stroke-width="1.4"/>
+<ellipse cx="101" cy="153" rx="48" ry="17" fill="none" stroke="#8ba7b4" stroke-width="1.4"/>
+<path d="M70 119 L85 123 89 139 79 150 86 164 76 179 M113 111 L123 127 116 141 130 154 124 170 112 181 109 198" fill="none" stroke="#087f82" stroke-width="2"/>
+<path d="M177 63 L229 49 272 76 276 125 222 150 174 121 Z" fill="#dcefed" fill-opacity=".7" stroke="#087f82" stroke-width="2.7"/>
+<g fill="#a2b7c0" stroke="#203c50" stroke-width="2"><path d="M198 88 L219 79 233 86 211 96 Z M198 88 L198 111 211 119 211 96 M211 119 L233 109 233 86"/><path d="M237 101 L252 94 262 102 248 111 Z M237 101 L237 118 248 126 248 111 M248 126 L262 119 262 102"/><path d="M185 75 L200 72 204 83 190 88 Z"/></g>
+<g fill="none" stroke="#087f82" stroke-width="1.1" opacity=".8"><path d="M177 63 L222 91 272 76 M222 91 L222 150 M174 121 L222 91 L229 49 M190 71 L188 129 M205 81 L205 140 M238 86 L241 142 M254 81 L258 134 M176 84 L222 112 273 96 M175 103 L222 131 275 112"/></g>
+<path d="M222 150 L221 166" stroke="#203c50" stroke-width="2"/>
+<g transform="translate(238 188) rotate(-20)" stroke="#203c50" stroke-width="2"><rect x="-8" y="-9" width="16" height="18" rx="3" fill="#d5e1e5"/><path d="M-8 0 H-27 M8 0 H27 M0 -9 V-18"/><path d="M-29 -8 H-13 V8 H-29 Z M13 -8 H29 V8 H13 Z" fill="#8ba7b4"/><path d="M-3 13 L0 26 3 13" fill="#dcefed" stroke="#087f82"/></g>
+</g></svg>

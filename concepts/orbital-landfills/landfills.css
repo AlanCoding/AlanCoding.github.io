@@ -1,0 +1,23 @@
+.landfill-toc {display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;font-weight:600}
+.landfill-page h3 {margin-top:1.6rem;margin-bottom:.6rem}
+.landfill-page figure {margin:1.4rem 0}
+.landfill-page figure img {display:block;width:100%;height:auto;border-radius:10px}
+.landfill-page figcaption,.landfill-page .landfill-note {font-size:.88rem;line-height:1.5;color:#53636d}
+.landfill-page figcaption {margin-top:.6rem}
+.landfill-table-wrap {overflow-x:auto;margin:1rem 0}
+.landfill-table {width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+.landfill-table caption {text-align:left;color:#53636d;padding-bottom:.6rem}
+.landfill-table th,.landfill-table td {padding:.65rem .5rem;border-bottom:1px solid #d5e1e5;text-align:right;vertical-align:top}
+.landfill-table th:first-child {text-align:left}
+.landfill-table thead {background:#edf5f5}
+.landfill-table td {white-space:nowrap}
+.landfill-graph-choice {display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin-bottom:.75rem;font-weight:600}
+.landfill-graph-choice select {font:inherit;color:#203c50;background:white;border:1px solid #8ba7b4;border-radius:6px;padding:.5rem;max-width:100%}
+.landfill-viewer-link {display:flex;flex-direction:column;gap:.5rem;padding:1.6rem;border-radius:14px;background:linear-gradient(120deg,#203c50,#075b61);color:#fff;box-shadow:0 8px 24px #203c5022;text-decoration:none}
+.landfill-viewer-link:visited {color:#fff}
+.landfill-viewer-link:hover {color:#fff;text-decoration:none;background:linear-gradient(120deg,#294c63,#087f82)}
+.landfill-viewer-link strong {font-size:1.65rem;line-height:1.25}
+.landfill-viewer-link__eyebrow {text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;color:#b8e1dc}
+.landfill-viewer-link > span:last-child {font-size:.9rem;color:#dcefed}
+.landfill-page a:focus-visible,.landfill-page select:focus-visible {outline:3px solid #d88929;outline-offset:4px}
+@media(max-width:500px) {.landfill-table {font-size:.8rem}.landfill-table th,.landfill-table td {padding:.5rem .35rem}.landfill-viewer-link {padding:1.2rem}.landfill-viewer-link strong {font-size:1.4rem}}

@@ -4,3 +4,6 @@
 
 openai_key.txt
 .env/
+
+# Local authoring drafts, downloads and preview artifacts.
+/_scratch/
