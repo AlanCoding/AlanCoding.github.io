@@ -33,7 +33,7 @@
   </nav>
   <header class="concept-page__header">
     <h1 class="concept-page__title"><img class="concept-title-illustration" src="/concepts/assets/concept-icons/orbital-landfills.svg" alt="" width="104" height="78"> <span>A Vision of 100 Orbital Landfills</span></h1>
-    <p class="concept-page__lede">Prevent Kessler syndrome, protect Earth's atmosphere, jump-start orbital recycling. Inspire the world by showing that space industry can act responsibly.</p>
+    <p class="concept-page__lede">Prevent Kessler syndrome, protect Earth's atmosphere, jump-start orbital recycling. Inspire the world by showing that the space industry can act responsibly.</p>
   </header>
   <nav class="landfill-toc" aria-label="On this page"><a href="#motivation">Motivation and Claim</a><a href="#orbital-timing">Orbital mechanics</a><a href="#mass-budget">Mass budget</a><a href="#future-fleets">Future fleets</a></nav>
 
@@ -41,13 +41,14 @@
     <h2>1. Motivation and Claim</h2>
     <p>This started with SpaceX asking to retire Starmind satellites into <q>Earth disposal orbits or heliocentric orbits</q>. The <a href="https://eu-assets.contentstack.com/v3/assets/blt23eb5bbc4124baa6/bltf4cdf2af47159e12/6b071c5f5506bb38bca5b0ec/FCC_report_and_order_on_SpaceX_Starmind_AI_constellation_11-25-2026.pdf#page=4">FCC order, condition 4</a>, defers that request. Shared physical storage is the extension explored here.</p>
     <p>The other motivation is air pollution. <a href="https://doi.org/10.1073/pnas.2313374120">Murphy et al.</a> found spacecraft metals in about 10% of sampled stratospheric sulfuric-acid particles larger than 120 nm. <a href="https://doi.org/10.1029/2024GL109280">Ferreira et al.</a> model a potential ozone problem from reentry alumina. The scale of the damage is uncertain. Even space advocates see a problem. Letting regulation solve this actually leaves everyone worse off.</p>
-    <p>A landfill means a bag or tethering system of some sort. Matter in these conditions does not naturally stick together. Collector microsats will disperse, grab debris, and add it to the landfill. This will require substantial robotics, and that's part of the point. Reuse of an orbital rocket has been by SpaceX in spectacular feats of engineering, these landfills are the paradigm shift that can transform low Earth orbit from mass-poor and dangerous to boundless potential.</p>
-    <p>My analysis here identifies 100 groups of existing orbital debris that can become orbital landfills. It is suggested that the remaining debris (too far away to reach a landfill) is best to be de-orbited or managed. Over several more years, these landfills can be consolidated to roughly 50, but new mega-constellations will be added, which should be planned from the outset for landfill disposal. This brings the number back up to 100, order of magnitude. After that, we could conceivably maintain this same number of orbital landfills... forever.</p>
+    <p>A landfill means a bag or tethering system of some sort. Matter in these conditions does not naturally stick together. Collector microsats will disperse, grab debris, and add it to the landfill. This will require substantial robotics, and that's part of the point.</p>
+    <p>Reuse of an orbital rocket has been demonstrated by SpaceX. These landfills are the next breakthrough in reuse. Imagine a future where low Earth orbit is no longer mass-poor and dangerous.</p>
+    <p>My analysis here identifies 100 groups of existing orbital debris that can become orbital landfills. Debris too far away to reach a landfill is best deorbited or managed. Over several more years, these landfills can be consolidated to roughly 50. But new mega-constellations will be added, and they should be planned from the outset for landfill disposal. That brings the total back to around 100 as an order-of-magnitude estimate. After that, we could conceivably maintain this same number of orbital landfills... forever.</p>
   </section>
 
   <section class="concept-page__section" id="orbital-timing">
     <h2>2. Orbital Mechanics of a Landfill</h2>
-    <p>Earth has tens of thousands of landfills. Why not just one? Because transportation of trash is wasteful. The same logic applies to orbits, but with Delta V spend replacing geographic distance. Both position and velocity have to match, instead of just position. That would seem to make this idea impractical, but a few tricks for orbit matching reduce the free variables from 6 to 4, and then the natural clustering gives a usefully small number of groups to form landfills with.</p>
+    <p>Earth has tens of thousands of landfills. Why not just one? Because transporting trash is wasteful. The same logic applies to orbits, but with delta-v cost replacing geographic distance. Both position and velocity have to match instead of just position. That would seem to make this idea impractical. But a few tricks for orbit matching reduce the free variables from six to four, and natural clustering gives us a usefully small number of groups for landfills.</p>
     <h3>Along-track phasing</h3>
     <p>Two objects on the same circular orbit never catch each other. Move one to a slightly lower orbit and its shorter period closes the gap. In this example, two 10.54 m/s burns close a 60° separation in 2.68 days. The second burn matches velocity.</p>
     <figure><a href="phasing.html"><img src="/concepts/assets/orbital-landfills/phasing.png" alt="Three equal-scale Earth views: cyan collector and amber landfill begin apart, approach, then coincide." width="3900" height="1300" loading="lazy"></a><figcaption>Cyan: collector. Amber: landfill. A 566 × 605 km phasing ellipse beside the 605 km circular orbit. Ideal impulsive demonstration; click to rotate.</figcaption></figure>
@@ -59,7 +60,7 @@
 
   <section class="concept-page__section" id="mass-budget">
     <h2>3. A 100-landfill reference design</h2>
-    <p>Electric collectors retrieve objects and refuel at the landfill. Size them for their loads, starting with a 3 kg bus, and reuse them. Allow 500 m/s per collection leg before transfer allowances, four years collecting, and a year to position the systems. Send one-way electric disposal craft to the rest.</p>
+    <p>Electric collectors retrieve objects and refuel at the landfill. Size them for their loads, starting with a 3 kg bus, and reuse them. Allow 500 m/s per collection leg before transfer allowances, four years for collection, and a year to position the systems. Send one-way electric disposal craft to the rest.</p>
     <div class="landfill-table-wrap"><table class="landfill-table">
       <caption>Defunct + active inventory · mass in tonnes</caption>
       <thead><tr><th scope="col">Destination</th><th scope="col">Objects</th><th scope="col">Target mass</th><th scope="col">Lift to LEO</th><th scope="col">Lift / target</th></tr></thead>
@@ -67,7 +68,7 @@
       <tr><th scope="row">Complementary deorbit</th><td>9,946</td><td>6,430</td><td>1,299</td><td>20.2%</td></tr>
       <tr><th scope="row">Below 1 kg, left over</th><td>9,672</td><td>4.0</td><td>—</td><td>—</td></tr></tbody>
     </table></div>
-    <p><strong>3,294 tonnes lifted</strong> disposes of about 16,800 tonnes in this model. About 62% stays in managed storage. The rest still reenters.</p>
+    <p>Lifting <strong>3,294 tonnes</strong> lets us dispose of about 16,800 tonnes in this model. About 62% stays in managed storage. The rest still reenters.</p>
     <figure><img src="/concepts/assets/orbital-landfills/mass-and-lift.png" alt="Landfills store 10,370 tonnes for 1,995 tonnes lifted; complementary deorbit removes 6,430 tonnes for 1,299 tonnes lifted." width="1980" height="720" loading="lazy"></figure>
     <p>The largest 100 are ranked by collected mass. Extending to all <strong>915 candidates</strong> collects 12,528 tonnes for 3,344 tonnes lifted. The extra 815 sites collect just 2,158 tonnes while adding 1,349 tonnes of lift.</p>
     <figure>
@@ -75,8 +76,8 @@
       <img id="cumulative-graph" src="/concepts/assets/orbital-landfills/cumulative-100.png" alt="Cumulative collected and lift mass through the largest 100 landfills, ranked by collected mass." width="1440" height="720" loading="lazy">
       <figcaption>Same collection design in both views. Excludes complementary deorbit and later consolidation. <a href="/concepts/assets/orbital-landfills/cumulative-100.png">100-site image</a> · <a href="/concepts/assets/orbital-landfills/cumulative-all.png">915-site image</a></figcaption>
     </figure>
-    <p>Another five years lets the reference 100 consolidate to <strong>45 receiving orbits</strong>, within a charged 500 m/s per move, for about <strong>56 tonnes</strong> more lift.</p>
-    <p class="landfill-note">Engineering estimate, not a flight plan. The catalog includes active satellites as eventual retirement targets, with no credit for their own propulsion. Collection screens at 1 kg and 10 cm; masses use catalog estimates or proxies. Assumes successful attachment and access. ISS, Tiangong and uncataloged debris are excluded. Small debris remains a separate problem.</p>
+    <p>With another five years, the 100 reference landfills can consolidate to <strong>45 receiving orbits</strong>, within a charged 500 m/s per move, for about <strong>56 tonnes</strong> more lift.</p>
+    <p class="landfill-note">Engineering estimate, not a flight plan. The catalog includes active satellites as eventual retirement targets, with no credit for their own propulsion. Collection uses cutoffs of 1 kg and 10 cm; masses use catalog estimates or proxies. Assumes successful attachment and access. ISS, Tiangong and uncataloged debris are excluded. Small debris remains a separate problem.</p>
     <a class="landfill-viewer-link" href="viewer.html"><span class="landfill-viewer-link__eyebrow">Interactive orbital atlas</span><strong>Explore the landfill orbits <span aria-hidden="true">↗</span></strong><span>Rotate Earth · switch populations · inspect individual orbits</span></a>
   </section>
 
@@ -89,9 +90,9 @@
       <tbody><tr><th scope="row">Starlink Gen3</th><td>15</td><td>250,000 t</td><td>8,845 t · 3.54%</td></tr>
       <tr><th scope="row">Starmind</th><td>2</td><td>3,000,000 t</td><td>107,286 t · 3.58%</td></tr></tbody>
     </table></div>
-    <p>Those are modeled receiving sites, not operating constellation planes. Assume 100,000 Gen3 spacecraft at 2.5 tonnes and one million Starmind craft at 3 tonnes. Gen3 allows up to five years for plane alignment. Starmind assumes one coordinated dawn–dusk family, with receivers at 660 and 1,077 km and a 300 m/s retirement reserve. Their different geometries make sharing unlikely.</p>
+    <p>Those are modeled receiving sites, not operating constellation planes. Assume 100,000 Gen3 spacecraft at 2.5 tonnes each and one million Starmind craft at 3 tonnes each. Gen3 allows up to five years for plane alignment. Starmind assumes one coordinated dawn–dusk family, with receivers at 660 and 1,077 km and a 300 m/s retirement reserve. Their different geometries make sharing unlikely.</p>
     <p>The <a href="https://fcc.report/IBFS/SAT-LOA-20260630-00264/1c61eb6bcfb50f50a015fb642f851cfe.pdf?raw=1">Gen3 filing</a> and <a href="https://new.spacex.com/spacexai/starmind">SpaceX’s Starmind description</a> supply the starting points. The masses, retirement scheme and roughly 3.6% allowances are assumptions here, not company commitments.</p>
-    <p>The interesting endpoint is a different way to design spacecraft: serviceable hardware, large panels, and retirement with a destination. We still need to solve small-debris impacts. For the large objects, the question becomes who operates the repositories, who pays, and who remains responsible.</p>
+    <p>The interesting endpoint is a different way to design spacecraft: serviceable hardware, large panels, and retirement with a destination. We still need to deal with small-debris impacts. For the large objects, the question becomes who operates the repositories, who pays, and who remains responsible.</p>
   </section>
 </article></div></main>
 <footer class="site-footer"><div class="wrapper">
