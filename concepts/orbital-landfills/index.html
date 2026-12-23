@@ -33,20 +33,20 @@
   </nav>
   <header class="concept-page__header">
     <h1 class="concept-page__title"><img class="concept-title-illustration" src="/concepts/assets/concept-icons/orbital-landfills.svg" alt="" width="104" height="78"> <span>Orbital Landfills</span></h1>
-    <p class="concept-page__lede">Retired spacecraft do not all have to burn up. We could collect them into a manageable number of places, and keep responsibility for them.</p>
+    <p class="concept-page__lede">Prevent Kessler syndrome, protect Earth's atmosphere, jump-start orbital recycling. Inspire the world by showing that space industry can act responsibly.</p>
   </header>
-  <nav class="landfill-toc" aria-label="On this page"><a href="#motivation">Motivation</a><a href="#orbital-timing">Orbital timing</a><a href="#mass-budget">Mass budget</a><a href="#future-fleets">Future fleets</a></nav>
+  <nav class="landfill-toc" aria-label="On this page"><a href="#motivation">Motivation</a><a href="#orbital-timing">Orbital mechanics</a><a href="#mass-budget">Mass budget</a><a href="#future-fleets">Future fleets</a></nav>
 
   <section class="concept-page__section" id="motivation">
     <h2>1. Motivation</h2>
     <p>This started with SpaceX asking to retire Starmind satellites into <q>Earth disposal orbits or heliocentric orbits</q>. The <a href="https://eu-assets.contentstack.com/v3/assets/blt23eb5bbc4124baa6/bltf4cdf2af47159e12/6b071c5f5506bb38bca5b0ec/FCC_report_and_order_on_SpaceX_Starmind_AI_constellation_11-25-2026.pdf#page=4">FCC order, condition 4</a>, defers that request. Shared physical storage is the extension explored here.</p>
-    <p>The other motivation is air pollution. <a href="https://doi.org/10.1073/pnas.2313374120">Murphy et al.</a> found spacecraft metals in about 10% of sampled stratospheric sulfuric-acid particles larger than 120 nm. <a href="https://doi.org/10.1029/2024GL109280">Ferreira et al.</a> model a potential ozone problem from reentry alumina. The scale of the damage is uncertain. I would rather have an alternative before replacing enormous satellite fleets becomes routine.</p>
-    <p>A landfill here means controlled storage, with containment and continuing custody. Park thousands of loose objects in the same orbit and you have made a worse problem.</p>
+    <p>The other motivation is air pollution. <a href="https://doi.org/10.1073/pnas.2313374120">Murphy et al.</a> found spacecraft metals in about 10% of sampled stratospheric sulfuric-acid particles larger than 120 nm. <a href="https://doi.org/10.1029/2024GL109280">Ferreira et al.</a> model a potential ozone problem from reentry alumina. The scale of the damage is uncertain. Even space advocates see a problem. Letting regulation solve this actually leaves everyone worse off.</p>
+    <p>A landfill means a bag or tethering system of some sort. Matter in these conditions does not naturally stick together. Collector microsats will disperse, grab debris, and add it to the landfill. This will require substantial robotics, and that's part of the point. Reuse of an orbital rocket has been by SpaceX in spectacular feats of engineering, these landfills are the paradigm shift that can transform low Earth orbit from mass-poor and dangerous to boundless potential.</p>
   </section>
 
   <section class="concept-page__section" id="orbital-timing">
-    <h2>2. Time does a lot of the work</h2>
-    <p>Orbits differ in size, shape, inclination, plane orientation, and position along the path. Two of those differences can often be handled by waiting. This is a huge part of why collection can work.</p>
+    <h2>2. Orbital Mechanics of a Landfill</h2>
+    <p>Earth has tens of thousands of landfills. Why not just one? Because transportation of trash is wasteful. The same logic applies to orbits, but with Delta V spend replacing geographic distance. Both position and velocity have to match, instead of just position. That would seem to make this idea impractical, but a few tricks for orbit matching reduce the free variables from 6 to 4, and then the natural clustering gives a usefully small number of groups to form landfills with.</p>
     <h3>Along-track phasing</h3>
     <p>Two objects on the same circular orbit never catch each other. Move one to a slightly lower orbit and its shorter period closes the gap. In this example, two 10.54 m/s burns close a 60° separation in 2.68 days. The second burn matches velocity.</p>
     <figure><a href="phasing.html"><img src="/concepts/assets/orbital-landfills/phasing.png" alt="Three equal-scale Earth views: cyan collector and amber landfill begin apart, approach, then coincide." width="3900" height="1300" loading="lazy"></a><figcaption>Cyan: collector. Amber: landfill. A 566 × 605 km phasing ellipse beside the 605 km circular orbit. Ideal impulsive demonstration; click to rotate.</figcaption></figure>
